@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reescribir Archivo</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111827;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+button{
+    padding:15px 30px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<button id="btn">Seleccionar archivo</button>
+
+<script>
+document.getElementById("btn").addEventListener("click", async () => {
+    try {
+        // Seleccionar archivo
+        const [fileHandle] = await window.showOpenFilePicker();
+
+        // Leer contenido original (cualquier tipo)
+        const file = await fileHandle.getFile();
+        const originalBytes = await file.arrayBuffer();
+
+        // Abrir para escritura
+        const writable = await fileHandle.createWritable();
+
+        // Vaciar archivo
+        await writable.truncate(0);
+
+        // Restaurar contenido original
+        await writable.write(originalBytes);
+
+        // Guardar cambios
+        await writable.close();
+
+        alert("Archivo reescrito correctamente.");
+    } catch (error) {
+        console.error(error);
+        alert("Operación cancelada o navegador incompatible.");
+    }
+});
+</script>
+
+</body>
+</html>
